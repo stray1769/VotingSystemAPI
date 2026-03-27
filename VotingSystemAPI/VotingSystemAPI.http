@@ -1,0 +1,39 @@
+@VotingSystemAPI_HostAddress = http://localhost:5142
+
+GET {{VotingSystemAPI_HostAddress}}/api/votes
+
+###
+
+POST {{VotingSystemAPI_HostAddress}}/api/votes
+Content-Type: application/json
+
+  {
+    "voterName": "Anna Petrovaaa",
+    "candidate": "Candidate B",
+    "pollingStation": 101,
+    "voteTime": "2026-03-01T11:20:00"
+  }
+
+###
+
+@id=2
+DELETE {{VotingSystemAPI_HostAddress}}/api/votes/{{id}}
+
+###
+
+GET {{VotingSystemAPI_HostAddress}}/api/votes/{{id}}
+
+###
+
+PUT {{VotingSystemAPI_HostAddress}}/api/votes/{{id}}
+Content-Type: application/json
+
+{
+  "id": 2,
+  "voterName": "Anna Petrovaa",
+  "candidate": "Candidate B",
+  "pollingStation": 101,
+  "voteTime": "2026-03-01T11:20:00"
+}
+
+###
